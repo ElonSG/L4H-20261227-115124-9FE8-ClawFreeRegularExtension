@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3ebe47b8e15c25ab42ffba5f981ed9ebb72996fa67a1f17f0606c61f2ae54e76",
-      "source": {
-        "revision": "1fde8a7c866f098a66f59059644027e361131b94",
-        "path": "README.md",
-        "sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e",
-        "authors": [
-          "user537146"
-        ],
-        "locator": "MathOverflow 478124 by user537146, revision five, complete question from the maximum degree condition through the final independence requirement, including both permitted operations.",
-        "prior_credit": "The MathOverflow author user537146 asked this question. Louis Esperet suggested studying special graph classes. Marcin Wrochna distinguished constraints on intermediate graphs."
-      },
       "reading": {
         "en": {
           "statement": "A finite undirected simple graph is claw free if it has no induced copy of the star $K_{1,3}$. Equivalently, among any three distinct neighbors of one vertex, some two are adjacent.\n\nFor every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.\n\nA graph $H$ is obtained from $G$ by adjoining vertices and adding arbitrary edges if there is an injection $f:V(G)\\to V(H)$ such that every edge $xy$ of $G$ gives an edge $f(x)f(y)$ of $H$. Edges may also be added between old vertices.",
@@ -35,7 +23,43 @@
           "title": "无爪图能否扩充为度数与顶点数无关的正则无爪图",
           "value": "肯定的答案意味着固定最大度后，即使顶点数不断增大，所有无爪输入图仍可扩充到同一个正则度数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero maximum degree includes isolated vertices. The empty input embeds in the empty output and imposes no additional restriction. The regular degree is chosen before the input order. There is no upper bound on the output order. Neither graph needs to be connected.",
+        "correspondence": {
+          "conclusion": "For every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.",
+          "correspondence": "Three distinct neighbors with no pair adjacent are exactly the leaves of an induced claw. Each old edge must survive under a vertex injection. No reverse implication for adjacency is required. Any remaining vertices can first be adjoined in isolation and all extra edges then inserted. Only the final graph is constrained after these additions. The single regular degree is quantified before either vertex count.",
+          "definitions": "Finite simple undirected graphs. Neighbor sets have finite cardinality. A claw is the star with three leaves. The input and output have separate finite vertex types.",
+          "hypotheses": "An arbitrary finite claw free simple graph with the specified maximum degree.",
+          "reviewer": "site-review-9l0WzTfz3Ko1fgeW3Vq-_CJ26QSaH813kFCNZMMHG_Y",
+          "scope": "Zero maximum degree includes isolated vertices. The empty input embeds in the empty output and imposes no additional restriction. The regular degree is chosen before the input order. There is no upper bound on the output order. Neither graph needs to be connected.",
+          "source_statement": "A finite undirected simple graph is claw free if it has no induced copy of the star $K_{1,3}$. Equivalently, among any three distinct neighbors of one vertex, some two are adjacent.\n\nFor every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.\n\nA graph $H$ is obtained from $G$ by adjoining vertices and adding arbitrary edges if there is an injection $f:V(G)\\to V(H)$ such that every edge $xy$ of $G$ gives an edge $f(x)f(y)$ of $H$. Edges may also be added between old vertices."
+        },
+        "dependencies": "Simple graph adjacency, neighbor set cardinalities, finite types and injections.",
+        "domains": "Finite simple undirected graphs. Neighbor sets have finite cardinality. A claw is the star with three leaves. The input and output have separate finite vertex types.",
+        "evidence": {
+          "audit_sha256": "2fd74ead773001bc354ae7bfdd8da013d9f5af6d7ce507b060e6a3396cae061f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f44c41cd81b2a5f2f24d194ebfa3b511c05b12f3dbcf64db61bb0421faab9b4"
+        },
+        "nonvacuity": "Complete graphs supply claw free inputs at every permitted maximum degree. Edgeless graphs give the zero degree case.",
+        "preparer": "site-publication-1fde8a7c866f098a66f59059644027e361131b94",
+        "reviewer": "site-review-9l0WzTfz3Ko1fgeW3Vq-_CJ26QSaH813kFCNZMMHG_Y",
+        "source_sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e",
+        "target_digest": "3ebe47b8e15c25ab42ffba5f981ed9ebb72996fa67a1f17f0606c61f2ae54e76"
+      },
+      "source": {
+        "authors": [
+          "user537146"
+        ],
+        "locator": "MathOverflow 478124 by user537146, revision five, complete question from the maximum degree condition through the final independence requirement, including both permitted operations.",
+        "path": "README.md",
+        "prior_credit": "The MathOverflow author user537146 asked this question. Louis Esperet suggested studying special graph classes. Marcin Wrochna distinguished constraints on intermediate graphs.",
+        "revision": "1fde8a7c866f098a66f59059644027e361131b94",
+        "sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e"
+      },
+      "state": "ready",
+      "target_digest": "3ebe47b8e15c25ab42ffba5f981ed9ebb72996fa67a1f17f0606c61f2ae54e76"
     }
   }
 }
