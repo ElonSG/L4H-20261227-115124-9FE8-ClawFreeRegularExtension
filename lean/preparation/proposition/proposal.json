@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "claw-free graph",
+      "id": "input",
+      "lean_fragment": "withoutInducedClaw G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "containing no induced subgraph isomorphic to $S_4$",
+      "id": "star",
+      "lean_fragment": "G.Adj x y ∨ G.Adj y z ∨ G.Adj x z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta(G)) = k",
+      "id": "degree",
+      "lean_fragment": "exactMaximum G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta(G)) = k",
+      "id": "maximum",
+      "lean_fragment": "(∀ v, (G.neighborSet v).ncard ≤ k) ∧\n    (k = 0 ∨ ∃ v, (G.neighborSet v).ncard = k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "independent of $|V(G)|$, $|V(G')|$",
+      "id": "order",
+      "lean_fragment": "∀ k : ℕ, ∃ d : ℕ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Addition of vertices disjoint to $G$",
+      "id": "new",
+      "lean_fragment": "∃ f : Fin n → Fin m, Function.Injective f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Arbitrary addition of edges",
+      "id": "edges",
+      "lean_fragment": "∀ x y, G.Adj x y → H.Adj (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k'$-regular graph",
+      "id": "regular",
+      "lean_fragment": "∀ v, (H.neighborSet v).ncard = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G'$ is also claw-free",
+      "id": "output",
+      "lean_fragment": "withoutInducedClaw H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1fde8a7c866f098a66f59059644027e361131b94",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer would give a single regular degree for every claw free input of a fixed maximum degree, even as the number of vertices grows.",
+      "credit": "The MathOverflow author user537146 asked this question. Louis Esperet suggested studying special graph classes. Marcin Wrochna distinguished constraints on intermediate graphs.",
+      "motivation": "Adding edges to complete the graph always gives a regular claw free graph, but its degree depends on the order. Can a choice based only on maximum degree suffice?",
+      "statement": "A finite undirected simple graph is claw free if it has no induced copy of the star $K_{1,3}$. Equivalently, among any three distinct neighbors of one vertex, some two are adjacent.\n\nFor every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.\n\nA graph $H$ is obtained from $G$ by adjoining vertices and adding arbitrary edges if there is an injection $f:V(G)\\to V(H)$ such that every edge $xy$ of $G$ gives an edge $f(x)f(y)$ of $H$. Edges may also be added between old vertices.",
+      "title": "Regular extensions of claw free graphs with degree independent of graph order"
+    },
+    "zh": {
+      "contribution": "肯定的答案意味着固定最大度后，即使顶点数不断增大，所有无爪输入图仍可扩充到同一个正则度数。",
+      "credit": "MathOverflow 用户 user537146 提出问题。Louis Esperet 建议考察特殊图类，Marcin Wrochna 讨论了是否要限制中间图。",
+      "motivation": "补成完全图总能得到正则无爪图，但此时度数依赖顶点数。只根据最大度来选择最终度数是否足够？",
+      "statement": "若有限无向简单图没有同构于星图 $K_{1,3}$ 的诱导子图，就称它无爪。等价地，同一顶点的任意三个不同邻点中，总有两个相邻。\n\n对每个整数 $k\\ge 0$，是否存在整数 $d\\ge 0$，使得每个最大度恰为 $k$ 的有限无爪图 $G$ 都可以通过加入新顶点及任意加边，扩充为每个顶点的度均为 $d$ 的有限无爪图 $H$？所选的 $d$ 只依赖于 $k$，与 $G$ 和 $H$ 的顶点数无关。$H$ 的顶点数可以依赖于 $G$。\n\n从图 $G$ 加入新顶点并任意加边得到图 $H$，即存在单射 $f:V(G)\\to V(H)$，使 $G$ 的每条边 $xy$ 对应于 $H$ 中的边 $f(x)f(y)$。原有顶点之间也可加边。",
+      "title": "无爪图能否扩充为度数与顶点数无关的正则无爪图"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-115124-9FE8-ClawFreeRegularExtension",
+  "review_scope": {
+    "boundary_cases": "Zero maximum degree includes isolated vertices. The empty input embeds in the empty output and imposes no additional restriction. The regular degree is chosen before the input order. There is no upper bound on the output order. Neither graph needs to be connected.",
+    "correspondence": {
+      "conclusion": "For every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.",
+      "correspondence": "Three distinct neighbors with no pair adjacent are exactly the leaves of an induced claw. Each old edge must survive under a vertex injection. No reverse implication for adjacency is required. Any remaining vertices can first be adjoined in isolation and all extra edges then inserted. Only the final graph is constrained after these additions. The single regular degree is quantified before either vertex count.",
+      "definitions": "Finite simple undirected graphs. Neighbor sets have finite cardinality. A claw is the star with three leaves. The input and output have separate finite vertex types.",
+      "hypotheses": "An arbitrary finite claw free simple graph with the specified maximum degree.",
+      "reviewer": "site-review-9l0WzTfz3Ko1fgeW3Vq-_CJ26QSaH813kFCNZMMHG_Y",
+      "scope": "Zero maximum degree includes isolated vertices. The empty input embeds in the empty output and imposes no additional restriction. The regular degree is chosen before the input order. There is no upper bound on the output order. Neither graph needs to be connected.",
+      "source_statement": "A finite undirected simple graph is claw free if it has no induced copy of the star $K_{1,3}$. Equivalently, among any three distinct neighbors of one vertex, some two are adjacent.\n\nFor every integer $k\\ge 0$, does there exist an integer $d\\ge 0$ such that every finite claw free graph $G$ of maximum degree exactly $k$ can be extended to a finite claw free graph $H$ in which every vertex has degree $d$? The operations may add new vertices and arbitrary edges. The degree $d$ may depend only on $k$. The order of $H$ may depend on $G$.\n\nA graph $H$ is obtained from $G$ by adjoining vertices and adding arbitrary edges if there is an injection $f:V(G)\\to V(H)$ such that every edge $xy$ of $G$ gives an edge $f(x)f(y)$ of $H$. Edges may also be added between old vertices."
+    },
+    "dependencies": "Simple graph adjacency, neighbor set cardinalities, finite types and injections.",
+    "domains": "Finite simple undirected graphs. Neighbor sets have finite cardinality. A claw is the star with three leaves. The input and output have separate finite vertex types.",
+    "nonvacuity": "Complete graphs supply claw free inputs at every permitted maximum degree. Edgeless graphs give the zero degree case.",
+    "preparer": "site-publication-1fde8a7c866f098a66f59059644027e361131b94",
+    "reviewer": "site-review-9l0WzTfz3Ko1fgeW3Vq-_CJ26QSaH813kFCNZMMHG_Y",
+    "source_sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e",
+    "target_digest": "3ebe47b8e15c25ab42ffba5f981ed9ebb72996fa67a1f17f0606c61f2ae54e76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "user537146"
+    ],
+    "locator": "MathOverflow 478124 by user537146, revision five, complete question from the maximum degree condition through the final independence requirement, including both permitted operations.",
+    "path": "README.md",
+    "prior_credit": "The MathOverflow author user537146 asked this question. Louis Esperet suggested studying special graph classes. Marcin Wrochna distinguished constraints on intermediate graphs.",
+    "revision": "1fde8a7c866f098a66f59059644027e361131b94",
+    "sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e"
+  },
+  "source_digest": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e",
+  "sources": {
+    "README.md": {
+      "sha256": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Set.Card\n\ndef withoutInducedClaw {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v x y z : Fin n, x ≠ y → y ≠ z → x ≠ z →\n    G.Adj v x → G.Adj v y → G.Adj v z →\n    G.Adj x y ∨ G.Adj y z ∨ G.Adj x z\n\ndef exactMaximum {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  (∀ v, (G.neighborSet v).ncard ≤ k) ∧\n    (k = 0 ∨ ∃ v, (G.neighborSet v).ncard = k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ d : ℕ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),\n    withoutInducedClaw G → exactMaximum G k →\n    ∃ m : ℕ, ∃ H : SimpleGraph (Fin m),\n      withoutInducedClaw H ∧ (∀ v, (H.neighborSet v).ncard = d) ∧\n      ∃ f : Fin n → Fin m, Function.Injective f ∧\n        ∀ x y, G.Adj x y → H.Adj (f x) (f y)\n",
+    "state": "preparing",
+    "target_digest": "3ebe47b8e15c25ab42ffba5f981ed9ebb72996fa67a1f17f0606c61f2ae54e76"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On graphs of at most three vertices the predicate cannot find the four distinct vertices it would need.",
+      "clause": "input",
+      "conclusion": "Precisely the source class of initial graphs can trigger the requirement to find an extension.",
+      "definitions": "It excludes the induced star using a condition on three distinct neighbors of any vertex.",
+      "dependencies": "This uses elementary simple graph adjacency and the no-loop axiom for the common center.",
+      "hypotheses": "The source assumes a claw-free input and the implication explicitly carries that assumption.",
+      "nonvacuity": "Every complete graph satisfies the condition, including the nonempty complete graph of the relevant maximum degree.",
+      "quantifiers": "The input predicate applies to each finite undirected simple graph at each selected input order.",
+      "scope_and_credit": "The condition is attributed to user537146's fifth MathOverflow revision and has the usual claw definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three leaves alone are insufficient. The test requires a distinct adjacent center vertex.",
+      "clause": "star",
+      "conclusion": "The disjunction forces a leaf edge precisely when the four vertices would otherwise induce a claw.",
+      "definitions": "An induced claw consists of exactly the three center edges and no edges among their leaf endpoints.",
+      "dependencies": "The encoding depends on simple undirected adjacency and needs no particular convention for labeled induced copies.",
+      "hypotheses": "The assumed center edges and distinctness supply four vertices because the graph has no loops.",
+      "nonvacuity": "A four-vertex induced claw makes the three disjuncts false, while any triangle on the leaves prevents it.",
+      "quantifiers": "Every common center and every three pairwise distinct neighbors are considered.",
+      "scope_and_credit": "The test is an unpacking of the fixed question's parenthetical definition of a claw-free graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph satisfies only degree zero. A positive parameter on an empty graph cannot pass the witness test.",
+      "clause": "degree",
+      "conclusion": "This preserves equality with the source maximum, including the zero-degree convention.",
+      "definitions": "The neighbor set cardinality counts distinct adjacent vertices in a simple finite graph.",
+      "dependencies": "This uses finite cardinalities of neighbor sets and requires no regularity of the input graph.",
+      "hypotheses": "Each degree is bounded by the input parameter and a positive maximum must occur at a vertex.",
+      "nonvacuity": "For each input degree the complete graph on one more vertex realizes exactly that degree.",
+      "quantifiers": "For each natural input degree, the claim applies to every graph whose actual maximum degree equals it.",
+      "scope_and_credit": "The fixed source places the exact maximum-degree condition before the extension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the universal bound already rules out every edge and the exception covers the empty graph as declared.",
+      "clause": "maximum",
+      "conclusion": "For positive input degree both conditions together force exact maximum rather than merely bounded degree.",
+      "definitions": "The value is the maximum of the individual natural neighbor set cardinalities, with zero for the empty graph.",
+      "dependencies": "This uses the standard relationship between a finite maximum, its pointwise bound and an attaining element.",
+      "hypotheses": "The finiteness of the type ensures each neighbor set is finite and all cardinalities have their ordinary meanings.",
+      "nonvacuity": "A complete graph of input degree plus one vertices meets both clauses, so positive degree classes are inhabited.",
+      "quantifiers": "The upper bound is tested at all vertices and a positive value needs one attaining vertex.",
+      "scope_and_credit": "The quantifier and zero convention make explicit the meaning of maximum degree stated in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree that changes as the input order grows would fail the fixed outer existential quantifier.",
+      "clause": "order",
+      "conclusion": "The same chosen output degree serves every pair of graph orders for that input degree for which the extension is used.",
+      "definitions": "Both input and output graph orders are natural cardinalities of their vertex types.",
+      "dependencies": "The conclusion uses independence of the degree, while the existential vertex set is free to increase in size.",
+      "hypotheses": "Only the input graph has fixed maximum degree. The output order is existential for each input.",
+      "nonvacuity": "The input family at a fixed degree includes arbitrarily many disjoint copies of a complete graph of that degree.",
+      "quantifiers": "The quantifier order chooses one output degree after the input maximum degree and before every input order and graph.",
+      "scope_and_credit": "The fifth revision explicitly mentions both orders, and the bilingual statements preserve that dependence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A surjective injection represents adjoining no vertex. The empty graph has the unique injection into any output.",
+      "clause": "new",
+      "conclusion": "The injection realizes exactly the permission to retain old vertices and adjoin any finite disjoint set.",
+      "definitions": "An injective relabeling identifies the original vertex set with a subset of the output vertex set.",
+      "dependencies": "This uses basic finite set embedding and its equivalence with relabeling before taking a disjoint union.",
+      "hypotheses": "Distinct original vertices cannot be contracted. The complement of the injection image consists of new vertices.",
+      "nonvacuity": "An identity injection is available when the graph needs no new vertices to meet the output conditions.",
+      "quantifiers": "Every vertex of the original finite graph has one image in the finite output graph.",
+      "scope_and_credit": "This is the first permitted operation in the numbered list of the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An old missing edge can become an edge of the output, as allowed by arbitrary addition of edges.",
+      "clause": "edges",
+      "conclusion": "The implication formalizes additions without any deletion and does not impose the reverse adjacency implication.",
+      "definitions": "Only original edges are forced to survive. The output may include further edges among old or new vertices.",
+      "dependencies": "The encoding uses a subgraph embedding, with no claim of an induced embedding or a condition on intermediate steps.",
+      "hypotheses": "The map must be injective and both graphs are simple, so the edge requirement does not introduce loops.",
+      "nonvacuity": "With the identity map, any graph on the same vertices containing all old edges meets this part of the conclusion.",
+      "quantifiers": "For every ordered pair of old vertices, input adjacency implies adjacency of their two images.",
+      "scope_and_credit": "This is the second operation in the numbered list and the original does not restrict the endpoints of new edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless output is regular of degree zero. A positive-degree nonempty output must have at least one more vertex than the degree.",
+      "clause": "regular",
+      "conclusion": "This supplies a regular graph with the single degree permitted by the source at each input maximum.",
+      "definitions": "Regularity in a finite simple graph means equality of all vertex degrees to a single degree.",
+      "dependencies": "The definition is elementary and shares its neighbor set cardinality with the input maximum-degree test.",
+      "hypotheses": "The degree is chosen outside the quantifiers for graph order, and the output must also satisfy the separate claw condition.",
+      "nonvacuity": "A complete graph on one more vertex than a prescribed degree witnesses nonvacuity of the output degree predicate.",
+      "quantifiers": "Every vertex of the chosen output graph must have the same previously fixed neighbor cardinality.",
+      "scope_and_credit": "The output degree is the source's k prime, written as d in the mathematical target and both languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition is stated for the final graph. The claim leaves intermediate states of the edge insertions unconstrained.",
+      "clause": "output",
+      "conclusion": "A regular graph containing an induced claw cannot be the final witness of the compiled claim.",
+      "definitions": "The same no-induced-star predicate governs the input and output, so the forbidden graph has the same size and shape.",
+      "dependencies": "This condition depends on the final graph's adjacency only, and is compatible with the old edges being retained.",
+      "hypotheses": "The conclusion explicitly combines the claw-free property with regularity and the extension embedding.",
+      "nonvacuity": "Complete graphs satisfy the no-claw property, so the desired output class is inhabited independently of extendability.",
+      "quantifiers": "The no-induced-claw condition holds for every possible center and its distinct neighbors in the final graph.",
+      "scope_and_credit": "The final claw condition is explicit in the question. The cited comment discusses a different intermediate version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f44c41cd81b2a5f2f24d194ebfa3b511c05b12f3dbcf64db61bb0421faab9b4",
+  "repository": "lean4human/L4H-20261227-115124-9FE8-ClawFreeRegularExtension",
+  "reviewer_operation": "site-review-9l0WzTfz3Ko1fgeW3Vq-_CJ26QSaH813kFCNZMMHG_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The report covers the precise maximum-degree assumption, both graph orders, the fixed quantifier for the regular degree, both permitted operations, the distinction between ordinary and induced embeddings, and the separate claw-free and regularity requirements on the final graph. The input and output use the same simple-graph notion.",
+  "source_digest": "b39a57bd5ccc83b2d652457afa34e4d2fcd3169e1af2e914e272ff6ff1f4dc5e",
+  "target_id": "proposition"
+}
